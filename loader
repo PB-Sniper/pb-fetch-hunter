@@ -1,0 +1,22 @@
+// GitHub 上的 loader.js
+(function() {
+    let key = prompt("請輸入 PB Sniper 啟動碼:");
+    if (!key) return;
+
+    // 呼叫 Cloudflare 驗證並獲取 Hunter 代碼
+    fetch('https://pb-sniper-api.pbsniper.workers.dev/?key=' + encodeURIComponent(key) + '&type=hunter')
+    .then(r => r.text())
+    .then(code => {
+        if (code.includes('❌')) {
+            alert("授權碼無效或已過期！");
+        } else {
+            // 執行 Cloudflare 回傳嘅 Hunter 代碼
+            let script = document.createElement('script');
+            script.textContent = code;
+            document.body.appendChild(script);
+        }
+    })
+    .catch(e => {
+        alert("無法連接伺服器，可能被防火牆阻擋：" + e.message);
+    });
+})();
